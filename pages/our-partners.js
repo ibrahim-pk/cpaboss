@@ -1,18 +1,12 @@
-import { useEffect, useRef, useState } from "react";
 import Layout from "../components/Layout";
 import PageHeader from "../components/PageHeader";
+import useImageFallback from "../components/useImageFallback";
 import { company } from "../data/site";
 import { partnersIntro, partnersSection, partners, platform } from "../data/partners";
 
 /* Partner logo with a neutral text badge when the image file is missing */
 function PartnerLogo({ src, name, initial }) {
-  const [failed, setFailed] = useState(false);
-  const imgRef = useRef(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-  }, []);
+  const { failed, imgRef, onError } = useImageFallback();
 
   return (
     <div className="flex h-16 items-center justify-center">
@@ -27,7 +21,7 @@ function PartnerLogo({ src, name, initial }) {
           src={src}
           alt={`${name} logo`}
           className="max-h-14 w-auto max-w-[120px] object-contain"
-          onError={() => setFailed(true)}
+          onError={onError}
         />
       )}
     </div>

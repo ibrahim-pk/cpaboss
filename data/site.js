@@ -19,6 +19,10 @@ export const company = {
   mapQuery: "8 THE GREEN STE A, Dover, DE 19901, USA",
 };
 
+// Google Maps URLs built from company.mapQuery (embedded map + "open in Maps" link)
+export const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=15&output=embed`;
+export const mapLinkHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`;
+
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },

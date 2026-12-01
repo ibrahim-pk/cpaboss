@@ -6,12 +6,11 @@ import {
   Squiggle,
   MailIcon,
   PhoneIcon,
-  PeopleIcon,
-  GearIcon,
-  SearchChartIcon,
+  featureIcons,
 } from "../components/Icons";
 import {
   company,
+  mapEmbedSrc,
   images,
   hero,
   intro,
@@ -156,8 +155,6 @@ function Principles() {
 }
 
 /* ---------- Feature cards ---------- */
-const cardIcons = { people: PeopleIcon, gear: GearIcon, search: SearchChartIcon };
-
 function FeatureCards() {
   return (
     <section className="relative overflow-hidden bg-[#F3FAEA] py-16 md:py-24">
@@ -172,7 +169,7 @@ function FeatureCards() {
       />
       <div className="relative mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
         {featureCards.map((card, i) => {
-          const Icon = cardIcons[card.icon];
+          const Icon = featureIcons[card.icon];
           const bg = card.color === "green" ? "bg-accent" : "bg-[#0897DB]";
           return (
             <article
@@ -247,7 +244,6 @@ function ContactItem({ icon: Icon, label, value, href }) {
 }
 
 function Contact() {
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=15&output=embed`;
   return (
     <section id="contact" className="scroll-mt-24 bg-white pb-20 pt-8 md:pb-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:px-6 lg:grid-cols-2">
@@ -266,7 +262,7 @@ function Contact() {
         <div data-reveal="zoom" className="overflow-hidden rounded-lg shadow-card">
           <iframe
             title="Company location map"
-            src={mapSrc}
+            src={mapEmbedSrc}
             className="block h-[340px] w-full border-0 sm:h-[420px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
