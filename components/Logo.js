@@ -3,7 +3,7 @@ import { images } from "../data/site";
 
 // Shows /public/images/logo.png (the wide "CPA BOSS Affiliate" wordmark); falls back to a text wordmark if the file is missing.
 // Pass `className` to set the size; it replaces the default header size.
-export default function Logo({ className = "h-7 w-auto sm:h-8 lg:h-7 xl:h-10" }) {
+export default function Logo({ className = "h-6 w-auto sm:h-7 lg:h-6 xl:h-8" }) {
   const { failed, imgRef, onError } = useImageFallback();
 
   if (!failed) {
