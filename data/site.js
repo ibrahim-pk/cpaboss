@@ -32,6 +32,12 @@ export const navLinks = [
   { label: "What's New", href: "/whats-new" },
 ];
 
+// Navbar Login / Register buttons (open the dashboard site)
+export const authLinks = {
+  login: "https://dashboard.cpabossaffiliate.com/",
+  register: "https://dashboard.cpabossaffiliate.com/register?for=2",
+};
+
 // Put your images in /public/images with these names.
 // Until they exist, each image area shows a soft gradient placeholder.
 export const images = {
