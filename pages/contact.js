@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import { TrendMark, Squiggle, PhoneIcon, MailIcon, PinIcon, CloseIcon } from "../components/Icons";
-import { company, contactPage } from "../data/site";
+import { company, contactPage, mapEmbedSrc, mapLinkHref } from "../data/site";
 
 /* ---------- Left: blue contact details card ---------- */
 function DetailRow({ icon: Icon, label, children, href }) {
@@ -46,7 +46,7 @@ function ContactDetails() {
           <DetailRow
             icon={PinIcon}
             label="Registered Address:"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`}
+            href={mapLinkHref}
           >
             {company.addressLine1}, {company.addressLine2}
           </DetailRow>
@@ -303,12 +303,11 @@ function ContactForm() {
 
 /* ---------- Full-width map ---------- */
 function MapSection() {
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=15&output=embed`;
   return (
     <section className="relative">
       <iframe
         title="Company location map"
-        src={mapSrc}
+        src={mapEmbedSrc}
         className="block h-[380px] w-full border-0 md:h-[440px]"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

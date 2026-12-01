@@ -1,20 +1,13 @@
-import { useEffect, useRef, useState } from "react";
 import Layout from "../components/Layout";
 import PageHeader from "../components/PageHeader";
 import Photo from "../components/Photo";
+import useImageFallback from "../components/useImageFallback";
 import { company } from "../data/site";
 import { leadershipIntro, leaders, structure, workValues } from "../data/leadership";
 
 /* ---------- Avatar with initials fallback ---------- */
 function Avatar({ src, name, initials }) {
-  const [failed, setFailed] = useState(false);
-  const imgRef = useRef(null);
-
-  // The image can fail before React hydrates, so check once on mount too
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-  }, []);
+  const { failed, imgRef, onError } = useImageFallback();
 
   return (
     <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-brand to-accent shadow-md ring-4 ring-white sm:h-[88px] sm:w-[88px]">
@@ -27,7 +20,7 @@ function Avatar({ src, name, initials }) {
           src={src}
           alt={name}
           className="h-full w-full object-cover"
-          onError={() => setFailed(true)}
+          onError={onError}
         />
       )}
     </div>
@@ -48,7 +41,11 @@ function LeaderProfile({ leader }) {
       <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-slate-600">
         {leader.sections.map((s, i) => (
           <p key={i}>
-            {s.label && <span className="font-semibold text-ink underline underline-offset-2">{s.label}:</span>}{" "}
+            {s.label && (
+              <>
+                <span className="font-semibold text-ink underline underline-offset-2">{s.label}:</span>{" "}
+              </>
+            )}
             {s.text}
           </p>
         ))}

@@ -8,15 +8,16 @@ import { company } from "../data/site";
 function useScrollReveal() {
   useEffect(() => {
     const els = document.querySelectorAll("[data-reveal]:not(.is-visible)");
+    const timers = [];
     const finish = (el) => {
       el.classList.add("is-visible");
       const delay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
-      setTimeout(() => el.classList.add("reveal-done"), delay + 900);
+      timers.push(setTimeout(() => el.classList.add("reveal-done"), delay + 900));
     };
 
     if (!("IntersectionObserver" in window)) {
       els.forEach(finish);
-      return;
+      return () => timers.forEach(clearTimeout);
     }
 
     const observer = new IntersectionObserver(
@@ -30,7 +31,10 @@ function useScrollReveal() {
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+    };
   }, []);
 }
 

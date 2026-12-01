@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Layout from "../components/Layout";
-import { PeopleIcon, GearIcon, SearchChartIcon } from "../components/Icons";
+import { featureIcons } from "../components/Icons";
 import { company } from "../data/site";
 import {
   whoWeAre,
@@ -158,8 +158,6 @@ function MissionVision() {
 }
 
 /* ---------- 3. Values ---------- */
-const icons = { people: PeopleIcon, gear: GearIcon, search: SearchChartIcon };
-
 function Values() {
   return (
     <section className="bg-white py-16 md:py-24">
@@ -167,7 +165,7 @@ function Values() {
         <SectionHeading eyebrow={values.eyebrow} title={values.title} intro={values.intro} />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {values.items.map((v, i) => {
-            const Icon = icons[v.icon];
+            const Icon = featureIcons[v.icon];
             const bg = v.color === "green" ? "bg-accent" : "bg-[#0897DB]";
             return (
               <article

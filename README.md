@@ -9,11 +9,26 @@ npm run build && npm start
 ```
 
 ## Where things are
-- `data/site.js` — all text, phone, address, EIN, social links, image paths
-- `pages/index.js` — home page sections (Hero, Intro band, Principles, Feature cards, Success, Contact)
-- `components/Navbar.js`, `components/Footer.js` — shared header/footer
-- Other pages (`about`, `products`, ...) are placeholders for now
+All page text lives in `data/`, so content can be edited without touching layout code:
+
+| Page | Component | Content |
+| --- | --- | --- |
+| Home | `pages/index.js` | `data/site.js` (also company details, nav links, image paths) |
+| About Us | `pages/about.js` | `data/about.js` |
+| Products | `pages/products.js` | `data/products.js` |
+| Leadership | `pages/leadership.js` | `data/leadership.js` |
+| Our Partners | `pages/our-partners.js` | `data/partners.js` |
+| What's New | `pages/whats-new.js` | `data/whatsNew.js` |
+| Contact | `pages/contact.js` | `data/site.js` (`contactPage`) |
+
+Shared pieces are in `components/` (`Layout`, `Navbar`, `Footer`, `PageHeader`, `Photo`, `Icons`, `Logo`).
+
+## Contact form
+The form on `/contact` runs in demo mode: it validates input and shows the success message, but does not send anything.
+`pages/api/contact.js` is a ready endpoint (validation + server log); to receive messages, add a mail provider there
+and replace `sendDemoMessage()` in `pages/contact.js` with a `POST` to `/api/contact`.
 
 ## Images
-Add these to `public/images/` (a gradient shows until they exist):
-`logo.png`, `hero.jpg`, `dashboard.jpg`, `team-tablet.jpg`, `team-laptop.jpg`, `success-team.jpg`
+Images live in `public/images/` (leaders in `leaders/`, partner logos in `partners/`, What's New photos in `whats-new/`)
+and the hero video in `public/videos/hero.mp4`. A missing photo shows a soft gradient; a missing logo or leader photo
+falls back to text/initials.

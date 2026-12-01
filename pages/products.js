@@ -1,10 +1,8 @@
 import Layout from "../components/Layout";
 import PageHeader from "../components/PageHeader";
-import { PeopleIcon, GearIcon, SearchChartIcon } from "../components/Icons";
+import { PeopleIcon, featureIcons } from "../components/Icons";
 import { company } from "../data/site";
 import { productsIntro, products } from "../data/products";
-
-const icons = { people: PeopleIcon, gear: GearIcon, search: SearchChartIcon };
 
 function ArrowRight(props) {
   return (
@@ -15,7 +13,7 @@ function ArrowRight(props) {
 }
 
 function ProductCard({ product, index }) {
-  const Icon = icons[product.icon] || PeopleIcon;
+  const Icon = featureIcons[product.icon] || PeopleIcon;
   const bg = product.color === "green" ? "bg-accent" : "bg-[#0897DB]";
   return (
     <article
