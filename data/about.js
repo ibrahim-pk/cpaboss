@@ -24,7 +24,7 @@ export const businessProfile = {
     { label: "Founded", value: "2026" },
     { label: "Headquarters", value: "New York, USA" },
     { label: "CEO", value: "Mohammad Elyas Khan" },
-    { label: "Registered address", value: `${company.addressLine1}, ${company.addressLine2}` },
+    { label: "Address", value: `${company.addressLine1}, ${company.addressLine2}` },
     { label: "Products", value: "IdentitySearch.ai, Cpabossfootwear.com" },
     { label: "Team size", value: "2–10" },
     { label: "Tax ID / EIN", value: company.ein },

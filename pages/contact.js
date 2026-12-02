@@ -45,7 +45,7 @@ function ContactDetails() {
           </DetailRow>
           <DetailRow
             icon={PinIcon}
-            label="Registered Address:"
+            label="Address:"
             href={mapLinkHref}
           >
             {company.addressLine1}, {company.addressLine2}
