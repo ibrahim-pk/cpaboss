@@ -55,7 +55,7 @@ export default function Footer() {
             <ColumnTitle>Contact Us</ColumnTitle>
             <ul className="space-y-4">
               <ContactRow icon={PinIcon}>
-                <span className="font-semibold text-ink">Registered Address: </span>
+                <span className="font-semibold text-ink">Address: </span>
                 {company.addressLine1}, {company.addressLine2}
               </ContactRow>
               <ContactRow icon={PhoneIcon}>
