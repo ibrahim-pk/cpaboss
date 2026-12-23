@@ -5,7 +5,7 @@ Next.js (Pages Router) + Tailwind CSS.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build && npm start
+npm run build   # static site -> out/ (upload to cPanel public_html)
 ```
 
 ## Where things are
@@ -24,9 +24,7 @@ All page text lives in `data/`, so content can be edited without touching layout
 Shared pieces are in `components/` (`Layout`, `Navbar`, `Footer`, `PageHeader`, `Photo`, `Icons`, `Logo`).
 
 ## Contact form
-The form on `/contact` runs in demo mode: it validates input and shows the success message, but does not send anything.
-`pages/api/contact.js` is a ready endpoint (validation + server log); to receive messages, add a mail provider there
-and replace `sendDemoMessage()` in `pages/contact.js` with a `POST` to `/api/contact`.
+The form on `/contact` runs in demo mode until `contactPage.formEndpoint` in `data/site.js` is set to a Formspree form URL.
 
 ## Images
 Images live in `public/images/` (leaders in `leaders/`, partner logos in `partners/`, What's New photos in `whats-new/`)

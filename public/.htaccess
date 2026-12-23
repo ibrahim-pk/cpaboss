@@ -1,0 +1,40 @@
+# Static site (Next.js export) on Apache / LiteSpeed (Namecheap cPanel)
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------- Force HTTPS ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------- Custom 404 page ----------
+ErrorDocument 404 /404.html
+
+# ---------- Gzip compression ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml image/x-icon font/ttf font/otf application/vnd.ms-fontobject
+</IfModule>
+
+# ---------- Caching ----------
+<IfModule mod_headers.c>
+  # HTML: always check for a new version, so updates show immediately
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # JS / CSS: file names contain a content hash (/_next/static/...), so they can be cached for a year
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images, video, icons: keep their names when replaced, so cache for 30 days only
+  <FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
