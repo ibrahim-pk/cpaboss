@@ -83,10 +83,18 @@ const inputClass =
   "mt-1 w-full border-0 border-b bg-transparent px-0 py-2.5 text-base text-ink outline-none transition placeholder:text-slate-300 focus:ring-0";
 const fieldBorder = (error) => (error ? "border-red-400 focus:border-red-500" : "border-slate-300 focus:border-brand");
 
-// Demo mode: the message is not sent anywhere; the form waits briefly, then shows the success modal.
-// To send real messages, replace this with a POST to /api/contact.
-function sendDemoMessage() {
-  return new Promise((resolve) => setTimeout(resolve, 1200));
+// Sends the message to the form service set in data/site.js (contactPage.formEndpoint, e.g. Formspree).
+// With no endpoint set, it runs in demo mode: nothing is sent, the form waits briefly, then shows the success modal.
+async function sendMessage({ name, email, message }) {
+  if (!contactPage.formEndpoint) {
+    return new Promise((resolve) => setTimeout(resolve, 1200));
+  }
+  const res = await fetch(contactPage.formEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ name, email, message, _subject: `New message from ${name}` }),
+  });
+  if (!res.ok) throw new Error("send failed");
 }
 
 /* ---------- Success modal ---------- */
@@ -202,7 +210,13 @@ function ContactForm() {
       return;
     }
     setStatus("sending");
-    await sendDemoMessage();
+    try {
+      await sendMessage({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() });
+    } catch {
+      setStatus("idle");
+      setErrors({ send: `Sorry, your message could not be sent. Please try again or email us at ${company.email}.` });
+      return;
+    }
     setSentName(form.name.trim().split(/\s+/)[0]);
     setStatus("sent");
     setForm({ name: "", email: "", message: "", code: "" });
@@ -290,7 +304,7 @@ function ContactForm() {
           </button>
           {hasErrors && (
             <p role="alert" className="animate-fade-in text-sm font-semibold text-red-500">
-              Please fill in all required fields correctly.
+              {errors.send || "Please fill in all required fields correctly."}
             </p>
           )}
         </div>

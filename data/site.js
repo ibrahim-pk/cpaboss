@@ -13,10 +13,10 @@ export const company = {
   email: "info@cpabossaffiliate.com",
   phone: "+1 (307) 400-1496",
   phoneHref: "tel:+13074001496",
-  addressLine1: "30 N Gould St Ste R",
-  addressLine2: "Sheridan, WY 82801, USA",
+  addressLine1: "8 THE GREEN STE A",
+  addressLine2: "Dover, DE 19901, USA",
   ein: "43-2882046",
-  mapQuery: "30 N Gould St Ste R, Sheridan, WY 82801, USA",
+  mapQuery: "8 THE GREEN STE A, Dover, DE 19901, USA",
 };
 
 // Google Maps URLs built from company.mapQuery (embedded map + "open in Maps" link)
@@ -111,4 +111,7 @@ export const contactPage = {
   formEyebrow: "Stay In",
   formHighlight: "Touch",
   successMessage: "Thank you! Your message has been sent. We'll get back to you soon.",
+  // Where the contact form sends messages. Create a free form at https://formspree.io and paste its URL here,
+  // e.g. "https://formspree.io/f/abcdwxyz". Leave empty for demo mode (nothing is sent).
+  formEndpoint: "",
 };
